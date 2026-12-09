@@ -1,0 +1,64 @@
+/* ---------- Cartes dégradées ---------- */
+.g-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px; }
+.g-card {
+  position: relative; overflow: hidden; color: #fff; border-radius: 5px; padding: 26px 28px;
+  display: flex; flex-direction: column; gap: 14px; min-height: 170px;
+}
+.g-card::before, .g-card::after {
+  content: ''; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .14);
+}
+.g-card::before { width: 170px; height: 170px; right: -55px; top: -25px; }
+.g-card::after  { width: 200px; height: 200px; right: -40px; bottom: -120px; }
+.g-card-head { display: flex; justify-content: space-between; align-items: center; font-size: 17px; position: relative; z-index: 1; }
+.g-card strong { font-size: 32px; font-weight: 700; position: relative; z-index: 1; }
+.g-card-foot { font-size: 13px; font-weight: 500; position: relative; z-index: 1; }
+.g-card.danger  { background: var(--grad-navy); }
+.g-card.info    { background: var(--grad-info); }
+.g-card.success { background: var(--grad-success); }
+.g-card.primary { background: var(--grad-primary); }
+
+/* ---------- Grille ---------- */
+.d-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+.d-grid .card { margin: 0; min-width: 0; }
+.span-5 { grid-column: span 5; }
+.span-7 { grid-column: span 7; }
+.span-12 { grid-column: span 12; }
+.card-title-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.card-title-row h3 { margin-bottom: 0; }
+.pad-title { padding: 24px 24px 6px; }
+
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend i, .legend-list i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+
+.legend-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.legend-list li { display: flex; justify-content: space-between; padding: 9px 4px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Top clients ---------- */
+.bars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.bars-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.bars-label b { font-weight: 500; }
+.bar-track { height: 6px; border-radius: 99px; background: #e2ecfb; overflow: hidden; }
+.bar-track > div { height: 100%; border-radius: 99px; background: var(--grad-primary); }
+
+.progress.big { height: 10px; margin-bottom: 4px; }
+
+@media (max-width: 1200px) {
+  .g-grid { grid-template-columns: repeat(2, 1fr); }
+  .span-5, .span-7 { grid-column: span 12; }
+}
+@media (max-width: 600px) {
+  .g-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Filtres / aujourd'hui ---------- */
+.dashboard.is-loading .g-grid, .dashboard.is-loading .d-grid:not(.today-row) { opacity: .55; transition: opacity .2s; }
+.page-actions select { min-width: 150px; }
+.tabs.compact { margin-bottom: 0; }
+.today-row { margin-bottom: 24px; }
+.today-card h3 { display: flex; align-items: center; gap: 8px; }
+.today-chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.today-chips li { display: flex; flex-direction: column; gap: 2px; min-width: 180px; padding: 8px 12px; border-radius: 5px; background: #f4f7fb; border-left: 4px solid var(--accent); }
+.today-chips .chip-time { font-size: 12px; color: var(--muted); }
+.today-chips b { font-weight: 600; }
+.today-chips li.done b { text-decoration: line-through; color: var(--muted); }
+.today-chips li.cancelled { opacity: .5; }

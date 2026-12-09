@@ -1,0 +1,27 @@
+.print-page { max-width: 1000px; margin: 0 auto; padding: 32px 40px; background: #fff; color: #1f2937; font-size: 12px; min-height: 100vh; }
+.print-btn { position: fixed; top: 16px; right: 16px; }
+.print-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e63d6; padding-bottom: 10px; }
+.print-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: #1e63d6; }
+.print-meta { color: #6b7280; }
+.print-page h1 { font-size: 22px; margin: 22px 0 4px; font-weight: 700; }
+.print-page h2 { font-size: 15px; margin: 22px 0 8px; }
+.print-sub { color: #4b5563; margin: 0 0 18px; font-size: 13px; }
+.print-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.print-kpis div { border: 1px solid #d6e2f5; border-radius: 6px; padding: 10px 12px; }
+.print-kpis strong { display: block; font-size: 20px; color: #1e63d6; }
+.print-kpis span { color: #6b7280; }
+.print-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.print-page table { width: 100%; border-collapse: collapse; }
+.print-page th { background: #1e63d6; color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+.print-page td { padding: 5px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+.print-page tfoot td { font-weight: 700; border-top: 2px solid #1e63d6; border-bottom: 0; }
+.print-detail td:nth-child(5) { width: 40%; }
+.print-detail tr { break-inside: avoid; }
+
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  .no-print { display: none !important; }
+  .print-page { padding: 0; max-width: none; min-height: 0; }
+  .print-page th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+}

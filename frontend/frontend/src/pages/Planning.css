@@ -1,0 +1,77 @@
+.planning-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.calendar-card { padding: 18px; margin: 0; }
+.planning-side .card { margin-bottom: 20px; padding: 20px; }
+.planning-side h3 { margin: 0; font-size: 16px; }
+.side-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+
+/* ---------- Thème FullCalendar ---------- */
+.fc {
+  --fc-border-color: var(--border);
+  --fc-button-bg-color: #fff;
+  --fc-button-text-color: var(--text);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: #e8f0fc;
+  --fc-button-hover-border-color: #c9d8f2;
+  --fc-button-active-bg-color: var(--accent);
+  --fc-button-active-border-color: var(--accent);
+  --fc-today-bg-color: #eef4fd;
+  --fc-now-indicator-color: #e5484d;
+  --fc-non-business-color: rgba(238, 243, 249, .55);
+  --fc-highlight-color: rgba(30, 99, 214, .12);
+  --fc-list-event-hover-bg-color: #f4f7fb;
+  font-size: 13px;
+}
+.fc .fc-toolbar-title { font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.fc .fc-button { font-size: 13px; padding: 6px 12px; box-shadow: none !important; text-transform: capitalize; }
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active { color: #fff; }
+.fc .fc-col-header-cell-cushion { color: var(--text); font-weight: 600; text-transform: capitalize; padding: 8px 4px; text-decoration: none; }
+.fc .fc-daygrid-day-number, .fc .fc-list-day-text, .fc .fc-list-day-side-text { color: var(--text); text-decoration: none; }
+.fc .fc-timegrid-slot-label { color: var(--muted); }
+.fc .fc-timegrid-slot { height: 2.1em; }
+.fc-event { cursor: pointer; border-radius: 4px; }
+
+.ev { display: flex; flex-direction: column; gap: 1px; padding: 2px 4px; overflow: hidden; line-height: 1.25; color: #fff; }
+.ev-time { font-size: 11px; opacity: .85; }
+.ev-title { font-weight: 600; }
+.ev-client { font-size: 11px; opacity: .9; }
+.fc-daygrid-event .ev { flex-direction: row; gap: 6px; white-space: nowrap; }
+.fc-list .ev { color: var(--text); flex-direction: row; gap: 10px; }
+.fc-list .ev-time { display: none; }
+
+.st-fait { opacity: .6; }
+.st-fait .ev-title, .st-annule .ev-title { text-decoration: line-through; }
+.st-annule .ev { color: #475569; }
+
+/* ---------- Aujourd'hui ---------- */
+.today-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.today-list li { display: flex; align-items: flex-start; gap: 8px; }
+.today-list input[type="checkbox"] { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+.today-item { flex: 1; display: flex; gap: 8px; text-align: left; border: 0; background: none; padding: 2px 4px; border-radius: 4px; cursor: pointer; font: inherit; color: inherit; }
+.today-item:hover { background: #f4f7fb; }
+.today-item b { display: block; font-weight: 500; }
+.today-item small { color: var(--muted); }
+.today-item .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.today-list li.done b { text-decoration: line-through; color: var(--muted); }
+.today-list li.cancelled { opacity: .5; }
+
+/* ---------- Résumé / légende ---------- */
+.cat-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.cat-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.cat-label b { font-weight: 600; }
+.cat-list i, .legend-card i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.bar-track { height: 6px; border-radius: 99px; background: #e2ecfb; overflow: hidden; }
+.bar-track > div { height: 100%; border-radius: 99px; }
+.legend-card { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 12px; color: var(--muted); }
+
+/* ---------- Formulaire ---------- */
+.form label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.form label.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.form-actions.split { justify-content: space-between; flex-wrap: wrap; }
+.form-actions.split > div { display: flex; gap: 8px; }
+.danger-text { color: var(--danger); }
+.linked { display: flex; align-items: center; gap: 6px; color: #12998e; font-size: 13px; margin: 0; }
+
+@media (max-width: 1200px) {
+  .planning-grid { grid-template-columns: 1fr; }
+}
